@@ -1,0 +1,155 @@
+---
+import Arrow from './Arrow.astro';
+import { contact } from '../site.ts';
+---
+<div class="card">
+  <div class="write">
+    <form action="https://api.web3forms.com/submit" method="POST" data-contact aria-label="Send Shree a message">
+      <input type="hidden" name="access_key" value={contact.web3forms} />
+      <input type="hidden" name="subject" value="New message from your portfolio" />
+      <input type="hidden" name="from_name" value="Portfolio contact form" />
+      {/* Bots tick every box. People never see this one. */}
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden aria-hidden="true" />
+      <p class="field">
+        <label for="c-name">Your name</label>
+        <input id="c-name" name="name" type="text" autocomplete="name" required data-missing="Add your name, so I know who’s writing." />
+        <span class="wrong" id="c-name-wrong"></span>
+      </p>
+      <p class="field">
+        <label for="c-email">Your email</label>
+        <input id="c-email" name="email" type="email" autocomplete="email" required data-missing="Add your email, so I can write back." data-invalid="That email doesn’t look complete." />
+        <span class="wrong" id="c-email-wrong"></span>
+      </p>
+      <p class="field long">
+        <label for="c-message">What’s on your mind?</label>
+        <textarea id="c-message" name="message" rows="4" required data-missing="Write a line or two first."></textarea>
+        <span class="wrong" id="c-message-wrong"></span>
+      </p>
+      <div class="send">
+        <button type="submit" class="button"><span data-label>Send message</span><Arrow /></button>
+        <p class="status" role="status" data-status></p>
+      </div>
+    </form>
+    <div class="sent" data-sent tabindex="-1" hidden>
+      <p class="big">Message sent!</p>
+      <p>Thanks for saying hello. I usually reply within a&nbsp;day.</p>
+      <button type="button" class="plain" data-again>Send another message</button>
+    </div>
+  </div>
+  <div class="other">
+    <div>
+      <p class="small">Prefer email?</p>
+      <a class="mail" href={`mailto:${contact.email}`}>{contact.email}</a>
+      <button type="button" class="plain" data-copy={contact.email}>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="pages"><rect x="5.6" y="5.6" width="8" height="8" rx="2" /><path d="M10.400 3.400a2 2 0 0 0-1.700-1H4.400a2 2 0 0 0-2 2v4.300a2 2 0 0 0 1 1.700" /></g><path class="tick" d="M3 8.600 6.500 12 13 4.600" /></svg>
+        <span data-word aria-live="polite">Copy email</span>
+      </button>
+    </div>
+    <div>
+      <p class="small">Need my résumé?</p>
+      <a class="plain" href={contact.resume} download="Shree_Chaurasia_Product_Designer_Resume.pdf"><Arrow to="down" />Download résumé <span class="kind">PDF</span></a>
+    </div>
+  </div>
+  <slot />
+</div>
+
+<style>
+  .card { position: relative; display: grid; grid-template-columns: 1fr 300px; width: min(920px, 100%); margin: 44px auto 0; border-radius: 24px; background: var(--page); color: var(--ink); text-align: left; box-shadow: 0 30px 60px -30px rgb(20 33 27 / .45); }
+  .write { padding: 36px; }
+  .other { display: grid; align-content: start; gap: 32px; padding: 36px 32px; border-left: 1px solid var(--hairline); }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .field { display: grid; align-content: start; gap: 6px; min-width: 0; }
+  .long, .send { grid-column: 1 / -1; }
+  label, .small { font-size: 16px; line-height: 24px; font-weight: 600; }
+  input:not([type='checkbox']), textarea { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid #7C877F; border-radius: 12px; background: #fff; color: var(--ink); font: 400 17px/26px var(--text); transition: border-color 160ms var(--ease-ui); }
+  textarea { display: block; min-height: 124px; resize: vertical; }
+  input:focus-visible, textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; border-color: var(--ink); border-radius: 12px; }
+  [aria-invalid='true'] { border-color: var(--poppy) !important; }
+  .wrong { color: var(--poppy); font-size: 15px; line-height: 21px; font-weight: 500; }
+  .wrong:empty { display: none; }
+  .send { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .status { flex: 1 1 220px; color: var(--poppy); font-size: 16px; line-height: 23px; font-weight: 500; }
+  .status:empty { display: none; }
+  .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px 0 28px; border: 0; border-radius: 26px; background: var(--ink); color: #FFF9EC; font: 600 17px/24px var(--text); cursor: pointer; transition: transform 180ms var(--ease-ui); }
+  .button:focus-visible, .plain:focus-visible { border-radius: 26px; }
+  .button[aria-disabled='true'] { opacity: .72; cursor: default; }
+  .button :global(.arrow), .plain :global(.arrow) { flex: none; transition: transform 180ms var(--ease-ui); }
+  .plain { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin-top: 10px; padding: 0 18px 0 15px; border: 1px solid #7C877F; border-radius: 22px; background: none; color: var(--ink); font: 600 16px/22px var(--text); text-decoration: none; cursor: pointer; transition: transform 180ms var(--ease-ui), border-color 180ms var(--ease-ui); }
+  .button:active, .plain:active { transform: scale(.97); }
+  .kind { color: var(--secondary); font-weight: 500; }
+  .mail { display: inline-flex; align-items: center; min-height: 44px; font-size: 18px; text-decoration-thickness: 1px; text-underline-offset: 4px; overflow-wrap: anywhere; }
+  .tick, [data-copied] .pages { display: none; }
+  [data-copied] .tick { display: inline; }
+  [data-word] { min-width: 5.2em; }
+  :global(html:not([data-js])) [data-copy] { display: none; }
+  .sent { display: grid; align-content: center; justify-items: start; height: 100%; outline: none; }
+  .sent[hidden] { display: none; }
+  .big { font: 400 clamp(56px, 6vw, 80px)/.7 var(--display); padding-top: .1em; margin-bottom: 16px; }
+  .sent .plain { margin-top: 22px; padding-left: 18px; }
+  @media (hover: hover) and (pointer: fine) {
+    .button:hover :global(.arrow) { transform: translate(2px, -2px); }
+    .plain:hover { border-color: var(--ink); }
+    .plain:hover :global(.arrow) { transform: translateY(2px); }
+  }
+  @media (max-width: 859px) {
+    .card { grid-template-columns: 1fr; max-width: 560px; }
+    .other { grid-template-columns: 1fr 1fr; gap: 28px 24px; border-left: 0; border-top: 1px solid var(--hairline); }
+  }
+  @media (max-width: 599px) {
+    .card { margin-top: 32px; border-radius: 20px; }
+    .write, .other { padding: 24px 20px; }
+    form, .other { grid-template-columns: 1fr; }
+    .button { width: 100%; }
+  }
+</style>
+
+<script>
+  const card = document.querySelector<HTMLElement>('[data-contact]')!.closest<HTMLElement>('.card')!;
+  const form = card.querySelector<HTMLFormElement>('[data-contact]')!, sent = card.querySelector<HTMLElement>('[data-sent]')!;
+  const send = form.querySelector<HTMLButtonElement>('[type=submit]')!, label = send.querySelector('[data-label]')!, status = form.querySelector('[data-status]')!;
+  const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')];
+  form.noValidate = true;                                   // the browser's own bubbles stay on as the fallback without JavaScript
+
+  const check = (f: typeof fields[number]) => {
+    const text = !f.value.trim() ? f.dataset.missing! : f.validity.valid ? '' : f.dataset.invalid ?? f.validationMessage;
+    const note = document.getElementById(`${f.id}-wrong`)!;
+    note.textContent = text;
+    if (text) { f.setAttribute('aria-invalid', 'true'); f.setAttribute('aria-describedby', note.id); }
+    else { f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); }
+    return !text;
+  };
+  for (const f of fields) f.addEventListener('input', () => { if (f.hasAttribute('aria-invalid')) check(f); });
+
+  let busy = false;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (busy) return;
+    status.textContent = '';
+    const wrong = fields.filter((f) => !check(f));
+    if (wrong.length) return wrong[0].focus();
+    busy = true; send.setAttribute('aria-disabled', 'true'); label.textContent = 'Sending…';
+    try {
+      const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form), signal: AbortSignal.timeout(20_000) });
+      const result = await res.json();
+      if (!result.success) throw new Error(result.message);
+      form.reset(); form.hidden = true; form.style.display = 'none'; sent.hidden = false; sent.focus({ preventScroll: true });
+    } catch (error) {
+      console.error('Contact form:', error);
+      status.textContent = navigator.onLine ? 'That didn’t send. Try again, or email me instead.' : 'You seem to be offline. Your message is still here, so try again once you’re back.';
+    }
+    busy = false; send.removeAttribute('aria-disabled'); label.textContent = 'Send message';
+  });
+  card.querySelector('[data-again]')!.addEventListener('click', () => { sent.hidden = true; form.hidden = false; form.style.display = ''; fields[0].focus(); });
+
+  const copy = card.querySelector<HTMLButtonElement>('[data-copy]')!, word = copy.querySelector('[data-word]')!;
+  let back = 0;
+  copy.addEventListener('click', async () => {
+    let done = true;
+    try { await navigator.clipboard.writeText(copy.dataset.copy!); }
+    catch {                                                  // clipboard blocked: select the address so it can be copied by hand
+      done = false; getSelection()?.selectAllChildren(card.querySelector('.mail')!);
+    }
+    word.textContent = done ? 'Copied' : 'Selected above'; copy.toggleAttribute('data-copied', done);
+    clearTimeout(back); back = window.setTimeout(() => { word.textContent = 'Copy email'; copy.removeAttribute('data-copied'); }, 2200);
+  });
+</script>

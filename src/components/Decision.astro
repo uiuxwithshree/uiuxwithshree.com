@@ -1,0 +1,17 @@
+---
+interface Props { challenge: string; approach: string; why: string; label: string; principle: string }
+const { challenge, approach, why, label, principle } = Astro.props;
+---
+<dl class="decision">
+  <div><dt>The challenge</dt><dd>{challenge}</dd></div>
+  <div><dt>My approach</dt><dd>{approach}</dd></div>
+  <div><dt>Why</dt><dd>{why}</dd></div>
+</dl>
+<p class="principle">{label}: {principle}.</p>
+<style>
+  dl { margin: 24px 0 0; display: grid; gap: 18px; }
+  dl div { display: grid; grid-template-columns: 8.5em 1fr; gap: 0 16px; }
+  dt { font-weight: 600; } dd { margin: 0; text-wrap: pretty; }
+  .principle { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--hairline); color: var(--secondary); font-size: 16px; line-height: 25px; }
+  @media (max-width: 639px) { dl div { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,44 @@
+---
+import Base from './Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Arrow from '../components/Arrow.astro';
+interface Props { title: string; line: string; kind: string; description: string; brand: string; social: string; next: [string, string] }
+const { title, line, kind, description, brand, social, next } = Astro.props;
+---
+<Base title={`${title} | Shree Chaurasia`} description={description} social={social}>
+  <Nav />
+  <main id="main">
+    <article class="wrap">
+      <header>
+        <p class="label">{kind}</p>
+        <h1>{title}</h1>
+        <p class="line">{line}</p>
+      </header>
+      <slot name="screens" />
+      <div class="story"><slot /></div>
+      <p class="own">This is a personal exploration. It isn’t affiliated with&nbsp;{brand}.</p>
+    </article>
+    <nav class="wrap more" aria-label="More explorations">
+      <a class="link" href="/#ui-designs"><Arrow to="left" /><span>UI Designs</span></a>
+      <a class="link" href={next[1]}><span>{next[0]}</span><Arrow /></a>
+    </nav>
+  </main>
+  <Footer />
+</Base>
+
+<style is:global>
+  :where(.story) > :where(*) { grid-column: 5 / 11; }
+  @media (max-width: 767px) { .story > * { grid-column: 1 / -1 !important; } }
+</style>
+<style>
+  header { padding-top: clamp(132px, 15vw, 200px); margin-bottom: 64px; }
+  h1 { margin: 14px 0 0 -.04em; font-size: clamp(44px, 7.4vw, 104px); font-weight: 600; letter-spacing: -.035em; line-height: .98; text-wrap: balance; }
+  .line { margin-top: 24px; font-size: clamp(20px, 1.8vw, 24px); line-height: 1.45; color: var(--secondary); }
+  .story { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; margin-top: 72px; }
+  .story > :global(p + p) { margin-top: 24px; }
+  .story > :global(p:first-child) { grid-column: 1 / 10; margin-bottom: 40px; font-size: clamp(23px, 2.5vw, 34px); line-height: 1.32; font-weight: 500; letter-spacing: -.015em; text-wrap: pretty; }
+  .own { margin-top: 88px; padding-top: 16px; border-top: 1px solid var(--hairline); color: var(--secondary); font-size: 16px; line-height: 25px; }
+  .more { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; margin-top: 40px; }
+  @media (max-width: 767px) { .story > :global(p:first-child) { grid-column: 1 / -1; } .story > :global(p:first-child) { margin-bottom: 16px; } .story { margin-top: 48px; } }
+</style>

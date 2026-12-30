@@ -1,0 +1,11 @@
+---
+/** Marks missing material in review builds. Renders nothing on the live site. */
+import { review } from '../site.ts';
+interface Props { need: string; ratio?: string }
+const { need, ratio = '16 / 10' } = Astro.props;
+---
+{review && <div class="gap" style={`aspect-ratio:${ratio}`}><span>Still needed: {need}</span></div>}
+<style>
+  .gap { display: grid; place-items: center; width: 100%; padding: 16px; border: 1.5px dashed rgb(20 33 27 / .4); border-radius: 12px; color: var(--secondary); font-size: 16px; line-height: 24px; text-align: center; }
+  span { max-width: 26em; }
+</style>

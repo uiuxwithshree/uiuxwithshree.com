@@ -1,0 +1,6 @@
+---
+interface Props { to?: 'out' | 'up' | 'down' | 'left' }
+const { to = 'out' } = Astro.props;
+const d = { out: 'M3.5 12.5 12 4M5.2 3.6 12.3 3.7 12.4 10.8', up: 'M8 13.5V3M3.6 7.2 8 2.8l4.4 4.4', down: 'M8 2.5V13M3.6 8.8 8 13.2l4.4-4.4', left: 'M13.5 8H3M7.2 3.6 2.8 8l4.4 4.4' }[to];
+---
+<svg class:list={['arrow', to]} width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={d} /></svg>

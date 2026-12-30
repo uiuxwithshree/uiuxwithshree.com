@@ -1,0 +1,28 @@
+---
+import Exploration from '../../layouts/Exploration.astro';
+import Gap from '../../components/Gap.astro';
+---
+<Exploration title="IRCTC Redesign" line="A familiar IRCTC, just a little easier to use." kind="APP REDESIGN · UX/UI" brand="IRCTC" social="irctc"
+  description="A familiar IRCTC, just a little easier to use. The familiar feel of IRCTC, with a much-needed refresh of its interface." next={['District on iPhone Fold', '/explorations/district']}>
+  <Gap slot="screens" need="IRCTC redesign screens" ratio="16 / 8" />
+  <p>IRCTC has been around for years, and millions of people already know how to use it. So when I decided to redesign the app, I didn’t want to change everything just for the sake of making it look&nbsp;new.</p>
+  <p>People have built habits around the existing experience. A completely different layout could mean learning things all over again, especially for people who aren’t comfortable with frequent changes in&nbsp;technology.</p>
+  <p>My idea was to keep the familiar feel of IRCTC while giving its interface a much-needed refresh. I worked on the visual hierarchy, layout and placement of elements to make things easier to find without making the app feel like an entirely new&nbsp;product.</p>
+  <blockquote>“Same IRCTC. Just easier on the eyes and a little easier to&nbsp;navigate.”</blockquote>
+  <h2>Why I kept it familiar</h2>
+  <ol>
+    <li><h3>Jakob’s Law.</h3><p>People prefer interfaces that work in familiar ways. Changing established patterns can make a product harder to&nbsp;use.</p></li>
+    <li><h3>Recognition rather than recall.</h3><p>Nobody should have to relearn where familiar features have&nbsp;moved.</p></li>
+    <li><h3>Consistency and familiarity.</h3><p>Familiar patterns let people carry what they already know into the updated&nbsp;interface.</p></li>
+  </ol>
+</Exploration>
+
+<style>
+  blockquote { grid-column: 2 / 12; margin: 112px 0 0; font-size: clamp(32px, 4.8vw, 66px); line-height: 1.08; font-weight: 600; letter-spacing: -.03em; text-indent: -.42em; text-wrap: balance; }
+  h2 { grid-column: 1 / 5; margin-top: 128px; font-size: clamp(27px, 2.5vw, 34px); line-height: 1.15; max-width: 8em; }
+  ol { grid-column: 5 / 11; margin: 128px 0 0; padding: 0; list-style: none; display: grid; gap: 36px; counter-reset: n; }
+  li { counter-increment: n; display: grid; grid-template-columns: 2.2em 1fr; }
+  li::before { content: counter(n); color: var(--secondary); font-variant-numeric: tabular-nums; }
+  h3 { font-size: 21px; line-height: 29px; letter-spacing: -.01em; } li p { grid-column: 2; margin-top: 4px; }
+  @media (max-width: 767px) { blockquote { margin: 72px 0 0; padding-left: .42em; } h2 { margin-top: 80px; } ol { margin-top: 32px; } }
+</style>

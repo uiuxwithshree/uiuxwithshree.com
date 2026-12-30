@@ -1,0 +1,54 @@
+---
+const asides = [
+  ['Always one new hobby away from another side quest.', 'a'],
+  ['My brain has a lot of unfinished conversations.', 'b'],
+  ['I can turn a random thought into a Figma file.', 'c'],
+  ['Sometimes I build things just to see if I can.', 'd'],
+  ['An overthinker who made a career out of it.', 'e'],
+];
+---
+<section id="about" class="section wrap" aria-labelledby="about-title">
+  <h2 id="about-title">A little about&nbsp;me.</h2>
+  <div class="body">
+    <p class="lead">I’m Shree, an overthinker who somehow turned that into a career in&nbsp;design.</p>
+    <div class="text">
+      <p>When I’m not questioning a design decision for the tenth time, I’m probably lost in a fictional world, watching Christmas movies with hot chocolate, or finding a new excuse to make something. I enjoy experimenting with ideas, which is probably why a boring afternoon can quickly turn into a random vibe-coding&nbsp;project.</p>
+      <p>Lately, I’ve also been exploring storytelling and filming myself (still learning how to act normal in front of a&nbsp;camera).</p>
+      <p>I guess I like having something new to learn, something to make, or something to think about (there’s never a shortage of that last&nbsp;one).</p>
+    </div>
+    {asides.map(([text, k]) => <p class:list={['aside', k]} data-reveal>{text}</p>)}
+  </div>
+</section>
+
+<style>
+  .body { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; margin-top: 40px; padding-bottom: 120px; }
+  .lead { grid-column: 1 / 9; font-size: clamp(26px, 3vw, 42px); line-height: 1.18; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; }
+  .text { grid-column: 5 / 10; margin-top: 72px; display: grid; gap: 24px; }
+  .aside { position: absolute; max-width: 7.6em; font: 400 36px/1.02 var(--hand); text-wrap: balance; }
+  .a { left: 3%; top: 262px; rotate: -5deg; }
+  .b { right: 0; top: 196px; rotate: 4deg; }
+  .c { left: 9%; top: 494px; rotate: 3deg; }
+  .d { right: -1%; top: 470px; max-width: 5.6em; rotate: -4deg; }
+  .e { left: 45%; bottom: 0; max-width: 9em; rotate: -3deg; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global([data-js]) .aside { opacity: 0; }
+    .aside[data-seen] { opacity: 1 !important; transition: opacity 520ms var(--ease-out) var(--late, 0ms); }
+    .b, .d { --late: 140ms; }
+  }
+  @media (max-width: 1179px) {
+    .lead { grid-column: 1 / 12; }
+    .text { grid-column: 1 / 8; margin-top: 48px; }
+    .body { padding-bottom: 0; }
+    .aside { font-size: 31px; }
+    .a, .b, .c, .d { left: auto; right: 0; }
+    .d { max-width: 7.6em; }
+    .a { top: 112px; } .b { top: 218px; right: 8%; } .c { top: 324px; } .d { top: 430px; right: 6%; }
+    .e { position: static; grid-column: 2 / 9; margin-top: 40px; }
+  }
+  @media (max-width: 767px) {
+    .lead, .text { grid-column: 1 / -1; }
+    .text { margin-top: 32px; }
+    .aside, .e { position: static; margin-top: 22px; font-size: 32px; max-width: 8em; }
+    .a { grid-column: 1 / 9; margin-top: 44px; } .b { grid-column: 5 / -1; } .c { grid-column: 1 / 9; } .d { grid-column: 6 / -1; } .e { grid-column: 2 / 11; }
+  }
+</style>

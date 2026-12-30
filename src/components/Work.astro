@@ -1,0 +1,160 @@
+---
+import { Image } from 'astro:assets';
+import Stage from './Stage.astro';
+import Arrow from './Arrow.astro';
+import Gap from './Gap.astro';
+import { review } from '../site.ts';
+// Screens set in a 3D iPhone by scripts/render-phones.mjs, which also prints where to aim the arrows.
+import curaHome from '../assets/work/phone-cura-home.png';
+import curaScrolled from '../assets/work/phone-cura-scrolled.png';
+import ledgrHome from '../assets/work/phone-ledgr.png';
+import emberChat from '../assets/work/ember-chat.png';
+
+// The clean Stadium dashboard goes here. Until it exists the live site shows the project as text.
+const stadium = Object.values(import.meta.glob<{ default: ImageMetadata }>('../assets/stadium/dashboard.{png,jpg,webp}', { eager: true }))[0]?.default;
+---
+<section id="work" class="section" aria-labelledby="work-title">
+  <header class="wrap head">
+    <p class="label">SELECTED WORK</p>
+    <h2 id="work-title">A few things I’ve been working&nbsp;on.</h2>
+  </header>
+
+  <article class="wrap stadium">
+    <div class="words">
+      <h3>Stadium</h3>
+      <div>
+        <p>Bringing match operations, ticket management and device monitoring together in one&nbsp;place.</p>
+        <a class="link" href="/work/stadium"><span>View case study</span><Arrow /><span class="sr">: Stadium</span></a>
+      </div>
+    </div>
+    {(stadium || review) && (
+      <Stage size={[1200, 690]} small={[350, 372]} notes={[
+        { text: 'Upload match tickets without waiting on a developer.', tilt: -4,
+          wide: { at: [1010, 200, 190], up: true, line: 'M1052 214c-6 44-34 78-116 84', head: 'M950 284l-15 14 18 10' },
+          phone: { at: [4, 262, 160], line: 'M104 256c14-10 18-26 14-50', head: 'M111 214l6-10 9 7' } },
+        { text: 'See which scanner needs attention, and where.', tilt: -3,
+          wide: { at: [1004, 452, 190], line: 'M1040 440c-16-34-50-48-104-40', head: 'M948 388l-14 12 17 9' },
+          phone: { at: [190, 276, 155], line: 'M252 270c-12-14-12-38-2-66', head: 'M243 213l8-11 8 9' } },
+      ]}>
+        <div class="screen" style="view-transition-name: stadium-cover">
+          {stadium ? <Image src={stadium} alt="Stadium dashboard with match, ticket and device information on one screen." widths={[480, 960, 1440, 1920]} sizes="(min-width: 1250px) 960px, 90vw" /> : <Gap need="the clean Stadium dashboard with demo data (section 5.7). The two arrows get aimed once it arrives." />}
+        </div>
+      </Stage>
+    )}
+  </article>
+
+  <article class="wrap cura" id="cura">
+    <div class="words">
+      <h3>Cura</h3>
+      <p>Not sure which doctor to visit? Find one based on your symptoms, book an appointment and keep track of your&nbsp;visits.</p>
+      <p class="soon">Case study coming soon</p>
+    </div>
+    <Stage size={[792, 830]} small={[350, 512]} notes={[
+      { text: 'Find the right doctors based on your symptoms', tilt: -4,
+        wide: { at: [630, 344, 160], up: true, line: 'M700 356c10 52-22 104-124 97', head: 'M593 440l-19 12 16 15' },
+        phone: { at: [196, 398, 150], line: 'M286 392c22-28 34-66 28-118', head: 'M304 287l10-14 12 11' } },
+      { text: 'Book and track appointments in one place', tilt: -3,
+        wide: { at: [20, 747, 210], line: 'M237 779c42-12 40-66-10-92', head: 'M232 704l-6-18 19 1' },
+        phone: { at: [6, 424, 150], line: 'M112 418c14-8 20-24 17-42', head: 'M120 386l9-11 10 9' } },
+    ]}>
+      <div class="phone one"><Image src={curaHome} alt="Cura home screen: video and in-person consultations, specialities and doctors nearby." widths={[340, 680, 1000]} sizes="(min-width: 640px) 336px, 50vw" /></div>
+      <div class="phone two"><Image src={curaScrolled} alt="Cura further down: doctors with Book Appointment buttons, and a card that suggests a doctor from your symptoms." widths={[340, 680, 1000]} sizes="(min-width: 640px) 336px, 50vw" /></div>
+    </Stage>
+  </article>
+
+  <article class="wrap ledgr">
+    <Stage size={[720, 862]} small={[350, 650]} notes={[
+      { text: 'See how much you can spend without running short before payday.', tilt: -4,
+        wide: { at: [484, 173, 220], up: true, line: 'M550 183c-24 58-106 74-222 56', head: 'M344 227l-18 12 15 16' },
+        phone: { at: [180, 526, 166], line: 'M322 518c36-120 40-330-102-377', head: 'M231 132l-14 8 11 12' } },
+      { text: 'Split your salary into 50% needs, 20% savings and 30% wants.', tilt: -3,
+        wide: { at: [470, 500, 210], line: 'M530 490c-4-42-50-66-128-54', head: 'M416 422l-16 14 18 11' },
+        phone: { at: [6, 532, 160], line: 'M14 526c-16-90-14-216 44-256', head: 'M44 273l16-5-2 16' } },
+    ]}>
+      <div class="phone"><Image src={ledgrHome} alt="Ledgr home screen: ₹19,000 remaining balance, with needs, wants, savings and a weekly budget below." widths={[460, 800, 1200]} sizes="(min-width: 640px) 460px, 80vw" /></div>
+    </Stage>
+    <div class="words">
+      <h3>Ledgr</h3>
+      <p>Salary came in? Know where your salary goes, plan your budget, and know how much you can spend until&nbsp;payday.</p>
+      <p class="soon">Case study coming soon</p>
+    </div>
+  </article>
+
+  <article class="wrap ember">
+    <Stage size={[2120, 1112]} small={[350, 400]} notes={[
+      { text: 'Work with multiple AI models in one workspace.', tilt: -3,
+        wide: { at: [1376, 1176, 360], line: 'M1364 1218c-52 0-70-52-44-142', head: 'M1300 1098l21-24 16 28' },
+        phone: { at: [6, 262, 150], line: 'M150 290c50 4 96-18 108-60', head: 'M246 238l13-11 8 15' } },
+      { text: 'Code and chat with your team without switching tools.', tilt: -5,
+        wide: { at: [1786, 668, 334], up: true, line: 'M1880 700c-20 76-90 116-196 100', head: 'M1709 779l-27 21 26 20' },
+        phone: { at: [186, 304, 164], line: 'M300 298c34-18 48-62 36-116', head: 'M329 194l6-15 13 10' } },
+    ]}>
+      <div class="window"><Image src={emberChat} alt="Ember workspace: a coding chat with an AI model beside a group chat with the team." widths={[700, 980, 1470, 1960]} sizes="(min-width: 1250px) 980px, 90vw" /></div>
+    </Stage>
+    <div class="words">
+      <h3>Ember</h3>
+      <p>Your code, AI assistants and teammates, all under one roof. Code with multiple AI models and collaborate without jumping between&nbsp;tools.</p>
+      <p class="soon">Case study coming soon</p>
+    </div>
+  </article>
+</section>
+
+<style>
+  .head { display: grid; gap: 14px; }
+  article { margin-top: 160px; }
+  .stadium { margin-top: 72px; }
+  h3 { font-size: clamp(40px, 4.2vw, 60px); margin-left: -.03em; }
+  .words p { margin-top: 18px; max-width: 24em; font-size: 20px; line-height: 31px; }
+  .words .soon { margin-top: 14px; color: var(--secondary); font-size: 18px; line-height: 29px; }
+  .words .link { margin-top: 8px; }
+  img { display: block; width: 100%; height: auto; }
+
+  .stadium .words { display: grid; grid-template-columns: 7fr 5fr; align-items: end; gap: 24px; margin-bottom: 48px; }
+  .stadium h3 { font-size: clamp(52px, 7.4vw, 104px); line-height: .92; }
+  .stadium .words p { margin-top: 0; }
+  .screen { width: calc(960 * var(--u)); }
+  .screen img { border-radius: 14px; box-shadow: 0 0 0 1px var(--hairline), 0 40px 80px -36px rgb(20 33 27 / .4); }
+
+  .phone { position: absolute; }
+  .phone img { filter: drop-shadow(0 calc(26 * var(--u)) calc(26 * var(--u)) rgb(20 33 27 / .20)) drop-shadow(0 calc(5 * var(--u)) calc(6 * var(--u)) rgb(20 33 27 / .14)); }
+
+  .cura { --arrow: var(--cornflower); display: grid; grid-template-columns: 4fr 8fr; gap: 24px; }
+  .cura .words { align-self: end; padding-bottom: 116px; }
+  .cura .phone { width: calc(336 * var(--u)); }
+  .cura .one { left: calc(-14 * var(--u)); top: calc(92 * var(--u)); }
+  .cura .two { left: calc(296 * var(--u)); top: 0; }
+
+  .ledgr { --arrow: var(--leaf); display: grid; grid-template-columns: 720fr 400fr; gap: 80px; }
+  .ledgr .words { align-self: center; }
+  .ledgr .phone { width: calc(466 * var(--u)); left: 0; top: 0; }
+
+  /* The whole Ember window sits on the grid, with room for a note on its right. */
+  .ember { --arrow: var(--poppy); --stroke: 4.2; --fs: 60; }
+  .window { width: calc(1728 * var(--u)); border-radius: calc(16 * var(--u)); overflow: hidden; box-shadow: 0 0 0 1px var(--hairline), 0 40px 80px -36px rgb(20 33 27 / .38); }
+  .ember .words { max-width: 500px; margin-top: 56px; }
+
+  @media (max-width: 899px) {
+    article { margin-top: 128px; }
+    .cura { grid-template-columns: 1fr; }
+    .cura .words { padding: 0; }
+    .ledgr { gap: 40px; grid-template-columns: 1fr; }
+    .ledgr .words { order: -1; }
+    .words p { font-size: 18px; line-height: 29px; }
+    .ember { --stroke-mid: 5; }
+  }
+  @media (max-width: 639px) {
+    article { margin-top: 96px; }
+    .stadium { margin-top: 48px; }
+    .stadium .words, .ledgr { grid-template-columns: 1fr; }
+    .stadium .words { gap: 16px; margin-bottom: 28px; }
+    .cura, .ledgr { gap: 32px; }
+    .ember { display: flex; flex-direction: column-reverse; }
+    .ember .words { margin: 0 0 32px; }
+    .screen { width: calc(350 * var(--u)); }
+    .cura .phone { width: calc(186 * var(--u)); }
+    .cura .one { left: calc(-6 * var(--u)); top: calc(40 * var(--u)); }
+    .cura .two { left: calc(168 * var(--u)); }
+    .ledgr .phone { width: calc(272 * var(--u)); left: calc(20 * var(--u)); }
+    .window { width: calc(350 * var(--u)); border-radius: 8px; }
+  }
+</style>

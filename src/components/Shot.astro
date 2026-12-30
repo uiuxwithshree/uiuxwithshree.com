@@ -1,0 +1,17 @@
+---
+/** A case study screen from src/assets/<slug>/. Missing files show as a gap in review builds only. */
+import { Image } from 'astro:assets';
+import Gap from './Gap.astro';
+interface Props { file: string; alt: string; need: string; cover?: boolean; ratio?: string }
+const { file, alt, need, cover = false, ratio } = Astro.props;
+const all = import.meta.glob<{ default: ImageMetadata }>('../assets/*/*.{png,jpg,webp}', { eager: true });
+const image = Object.entries(all).find(([path]) => path.includes(`/assets/${file}.`))?.[1].default;
+---
+{image
+  ? <figure class="shot"><Image src={image} alt={alt} widths={[480, 960, 1440, 2000]} sizes={cover ? '(min-width: 1250px) 1200px, 92vw' : '(min-width: 1250px) 896px, 92vw'} loading={cover ? 'eager' : 'lazy'} fetchpriority={cover ? 'high' : 'auto'} /></figure>
+  : <div class="shot"><Gap need={need} ratio={ratio} /></div>}
+<style>
+  .shot { margin: 0; }
+  .shot:empty { display: none; }
+  img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 0 0 1px var(--hairline); }
+</style>

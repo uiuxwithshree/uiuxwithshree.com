@@ -1,0 +1,54 @@
+---
+/**
+ * A mockup with handwritten notes, each joined by its own arrow to one element of the interface.
+ * Positions are in stage units: `size` for wide screens, `small` for phones. [x, y, width] for notes.
+ */
+/** With `up`, y is the note's bottom edge, so extra lines grow away from the arrow. */
+interface Place { at: [number, number, number]; line: string; head: string; up?: boolean }
+interface Note { text: string; tilt: number; wide: Place; phone: Place }
+interface Props { size: [number, number]; small: [number, number]; notes: Note[]; class?: string }
+const { size, small, notes, class: extra } = Astro.props;
+---
+<div class:list={['stage', extra]} data-reveal style={`--w:${size[0]};--h:${size[1]};--mw:${small[0]};--mh:${small[1]}`}>
+  <div class="sheet">
+    <div class="mock"><slot /></div>
+    {(['wide', 'phone'] as const).map((k) => (
+      <svg class={k} viewBox={`0 0 ${(k === 'wide' ? size : small).join(' ')}`} fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        {notes.map((n, i) => <g style={`--i:${i}`}><path class="line" pathLength="1" d={n[k].line} /><path class="head" pathLength="1" d={n[k].head} /></g>)}
+      </svg>
+    ))}
+    {notes.map((n, i) => (
+      <p class:list={['note', n.wide.up && 'up']} style={`--i:${i};--tilt:${n.tilt}deg;--x:${n.wide.at[0]};--y:${n.wide.at[1]};--nw:${n.wide.at[2]};--mx:${n.phone.at[0]};--my:${n.phone.at[1]};--mnw:${n.phone.at[2]}`}>{n.text}</p>
+    ))}
+  </div>
+</div>
+
+<style>
+  .stage { container-type: inline-size; position: relative; }
+  .sheet { --u: calc(100cqw / var(--w)); position: relative; height: calc(var(--h) * var(--u)); }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; stroke: var(--arrow, var(--ink)); }
+  .phone { display: none; }
+  .line, .head { stroke-width: var(--stroke, 2.4); stroke-dasharray: 1.001; }
+  .note { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--nw) * var(--u)); font: 400 clamp(27px, var(--fs, 34) * var(--u), 34px)/1.02 var(--hand); color: var(--ink); rotate: var(--tilt); transform-origin: 0 50%; text-wrap: balance; }
+
+  .up { top: auto; bottom: calc((var(--h) - var(--y)) * var(--u)); }
+
+  @media (max-width: 899px) { .line, .head { stroke-width: var(--stroke-mid, 3.2); } }
+  @media (max-width: 639px) {
+    .stage { max-width: 460px; }
+    .sheet { --u: calc(100cqw / var(--mw)); height: calc(var(--mh) * var(--u)); }
+    .wide { display: none; } .phone { display: block; }
+    .line, .head { stroke-width: 2; }
+    .note { left: calc(var(--mx) * var(--u)); bottom: auto; top: calc(var(--my) * var(--u)); width: calc(var(--mnw) * var(--u)); font-size: 29px; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global([data-js]) .mock { opacity: 0; transform: translateY(24px) scale(.96); }
+    :global([data-js]) .note { opacity: 0; transform: translateY(6px); }
+    :global([data-js]) .line, :global([data-js]) .head { stroke-dashoffset: 1.001; opacity: 0; }
+    [data-seen] .mock { opacity: 1 !important; transform: none !important; transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
+    [data-seen] .note { opacity: 1 !important; transform: none !important; transition: opacity 520ms var(--ease-out) calc(520ms + var(--i) * 220ms), transform 520ms var(--ease-out) calc(520ms + var(--i) * 220ms); }
+    [data-seen] .line { stroke-dashoffset: 0 !important; opacity: 1 !important; transition: stroke-dashoffset 760ms var(--ease-sheet) calc(600ms + var(--i) * 220ms), opacity 1ms linear calc(600ms + var(--i) * 220ms); }
+    [data-seen] .head { stroke-dashoffset: 0 !important; opacity: 1 !important; transition: stroke-dashoffset 220ms var(--ease-ui) calc(1260ms + var(--i) * 220ms), opacity 1ms linear calc(1260ms + var(--i) * 220ms); }
+  }
+</style>

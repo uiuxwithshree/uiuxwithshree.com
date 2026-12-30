@@ -1,0 +1,163 @@
+---
+name: Stadium
+title: How Stadium team manages IPL and T20 matches through one dashboard.
+subtitle: Bringing match operations, ticket management and device monitoring together in one place.
+description: How Stadium team manages IPL and T20 matches through one dashboard. Bringing match operations, ticket management and device monitoring together in one place.
+next:
+  name: Cura
+  line: Not sure which doctor to visit? Find one based on your symptoms, book an appointment and keep track of your visits.
+  href: /#cura
+---
+import Shot from '../../components/Shot.astro';
+import Decision from '../../components/Decision.astro';
+
+## 01. Introduction
+
+<p class="lead">Managing a stadium match shouldn’t mean managing five different systems.</p>
+
+A stadium match involves more than scanning tickets at the gate. Behind every entry, there are people managing ticket data, scanners, turnstiles, gates and match information.
+
+During this project, I worked on simplifying these operations through one centralized dashboard. The idea was to give stadium teams a place where they could manage multiple matches, upload tickets, monitor devices and access entry reports without depending on different people for every task.
+
+I worked on understanding the existing workflow, discussing problems with stakeholders and designing the dashboard experience with the development team.
+
+<dl class="facts">
+  <div><dt>Role</dt><dd>UX Designer</dd></div>
+  <div><dt>Company</dt><dd>Houston System</dd></div>
+  <div><dt>Timeline</dt><dd>Jan – Mar 2025</dd></div>
+  <div><dt>Team</dt><dd>1 designer (me), 3 developers, a product manager, hardware engineers and on-ground operations teams</dd></div>
+  <div><dt>Scope</dt><dd>Dashboard UX, ticket management, match management, device monitoring and reporting</dd></div>
+</dl>
+
+## 02. The challenge
+
+<p class="lead">Everything worked separately. But a stadium match needed everything to work together.</p>
+
+The existing process involved multiple teams and manual work. For every match, ticket data had to be uploaded through the database. Developers were involved in preparing the data, while hardware engineers checked scanners and other devices manually. There was no central place to see the complete picture.
+
+This created four major problems.
+
+- **Manual preparation.** Developers loaded ticket data by hand and tested it, again for every match.
+- **Hidden faults.** When a scanner or gate failed, it was hard to tell which one or where.
+- **Entry risk.** Duplicate tickets and ticket errors affected queues and security.
+- **Thin reporting.** Existing screens showed little more than a count.
+
+## 03. Research: what the teams told us
+
+<p class="lead">I wanted to understand what was actually slowing them down.</p>
+
+I spoke with clients and collaborated with developers and hardware engineers to understand the problems they faced during match preparation and live operations. A few things became clear:
+
+- **Ticket uploads.** The team wanted to upload ticket files without depending on developers to add records directly to the database.
+- **Device monitoring.** They wanted to check the status of devices across the stadium remotely and know which ones needed attention.
+- **Match reporting.** They needed a clear report of ticket scans and entries after each match.
+- **Match management.** Repeating the same setup for every new match was taking unnecessary time.
+
+<div class="question">
+<p><strong>The problem we wanted to solve.</strong></p>
+<p>How might we make stadium operations easier to manage by bringing match information, ticket uploads, device monitoring and entry reports into one place?</p>
+</div>
+
+## 04. Approach: one system instead of separate fixes
+
+We ran a team design sprint and compared several approaches. We chose one centralised environment, so staff would not have to move between tools to find a cause.
+
+<Shot file="stadium/navigation" alt="The dashboard with its navigation: matches, tickets, devices and reports in one sidebar." need="dashboard with its navigation" />
+
+## 05. The decisions that shaped the dashboard
+
+These were the important decisions that helped turn the idea into a working product.
+
+### 1. One dashboard for multiple matches
+
+<Shot file="stadium/matches" alt="The match selector open on the dashboard, listing several matches." need="match selector" ratio="16 / 8" />
+
+<Decision
+  challenge="Managing every event separately meant repeating similar operational work."
+  approach="I designed a match selector that allowed users to switch between events while staying within the same dashboard."
+  why="Users could work within one familiar system without having to manage separate interfaces."
+  label="Design principle" principle="consistency and reusable interaction patterns" />
+
+### 2. Make ticket uploads self-service
+
+<Shot file="stadium/import-tickets" alt="The Import tickets screen: file guidance, event selection and a list of imported records." need="Import tickets" ratio="16 / 8" />
+
+<Decision
+  challenge="Ticket preparation depended on technical teams to handle routine uploads."
+  approach="I designed a dedicated upload flow with file guidance, event selection and a view of imported records."
+  why="Users could handle ticket preparation through the interface and check their uploaded data without needing to understand the underlying technical process."
+  label="UX patterns" principle="self-service workflows, inline guidance and error prevention" />
+
+### 3. Make device status easier to understand
+
+<Shot file="stadium/scanners" alt="The scanners table, grouped by location, with each device’s current status." need="scanners table" ratio="16 / 8" />
+
+<Decision
+  challenge="Teams had to manually check devices to understand which ones needed attention."
+  approach="I designed a device monitoring section that grouped devices by their location and displayed their current status and relevant information."
+  why="Teams could identify devices that needed attention from one place instead of checking each one individually."
+  label="UX principles" principle="system status visibility and information grouping" />
+
+### 4. Show the bigger picture, not just individual numbers
+
+<Shot file="stadium/summary" alt="Summary cards for entries and ticket outcomes above a chart of scans per hour." need="summary cards and scans per hour" ratio="16 / 8" />
+
+<Decision
+  challenge="Knowing the number of entries wasn’t enough. Teams also needed to understand ticket outcomes, gate activity and device availability."
+  approach="I brought important operational information into the main dashboard using summary cards, charts and structured tables."
+  why="Users could understand the overall situation quickly and explore detailed records when needed."
+  label="UX principles" principle="visual hierarchy, data visualization and progressive disclosure" />
+
+## 06. Usage: a typical match day
+
+1. The operator selects the match.
+2. They upload the tickets.
+3. They check device health before gates open.
+4. They watch entry and direct staff to faults.
+5. After the match, they review the report.
+
+**Benefit:** less dependence on developers and faster fault finding.
+
+## 07. Building the interface
+
+<p class="lead">Keeping the interface simple and easy to scan.</p>
+
+Since users were working with a lot of information, I kept the visual design minimal.
+
+- **Typography.** Geist was used throughout the dashboard to maintain a clean and readable interface.
+- **Colours.** I used a mostly black-and-white visual style, keeping colour for situations where it helped communicate status or draw attention to an action.
+- **Components.** I used shadcn/ui as the component foundation. It provided a consistent starting point for tables, buttons, dropdowns and form elements, while also making developer collaboration easier.
+
+## 08. How the team used it
+
+<p class="lead">From match preparation to match-day monitoring.</p>
+
+The dashboard supported the team’s work across different stages.
+
+**Before the match: prepare the match.** Select the match, upload ticket files and prepare the connected devices.
+
+<Shot file="stadium/before" alt="Match setup and ticket upload before gates open." need="match setup and ticket upload" ratio="16 / 8" />
+
+**During the match: monitor what’s happening.** Check entry activity, ticket outcomes and device health. Identify problems that need attention.
+
+<Shot file="stadium/during" alt="The live dashboard with device monitoring during a match." need="live dashboard and device monitoring" ratio="16 / 8" />
+
+**After the match: review and report.** Access entry reports and scanning information, then shut down supported devices remotely.
+
+<Shot file="stadium/after" alt="Entry reports and device controls after the match." need="reports and post-match operations" ratio="16 / 8" />
+
+## What this project taught me
+
+- **A number is not an answer.** Teams needed to know what had failed and where.
+- **Technical conversations open design options.** Developers showed me what could be controlled remotely.
+- **Visibility helps planning.** Knowing how entry varies by gate shows where staff are needed.
+
+{/* "What I would do better" goes here once Shree has written it. */}
+
+## Impact: less preparation, clearer match days
+
+<ul class="impact">
+  <li>Match preparation fell from several days to about one.</li>
+  <li>A smaller team could cover servers and hardware.</li>
+  <li>Multiple matches can be managed from one dashboard.</li>
+</ul>

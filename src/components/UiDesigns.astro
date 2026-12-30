@@ -1,0 +1,44 @@
+---
+import Arrow from './Arrow.astro';
+import Gap from './Gap.astro';
+---
+<section id="ui-designs" class="section wrap" aria-labelledby="ui-title">
+  <header>
+    <h2 id="ui-title">A little time with&nbsp;pixels.</h2>
+    <p>Sometimes I redesign things I think could work better. Sometimes I recreate interfaces I love, just to see what I can learn from them. Here’s a bit of&nbsp;both.</p>
+  </header>
+  <div class="pair">
+    <article class="irctc">
+      <Gap need="IRCTC redesign screens" ratio="4 / 3" />
+      <h3>IRCTC Redesign.</h3>
+      <p>A familiar IRCTC, just a little easier to&nbsp;use.</p>
+      <p class="label">APP REDESIGN · UX/UI</p>
+      <a class="link" href="/explorations/irctc"><span>View exploration</span><Arrow /><span class="sr">: IRCTC Redesign</span></a>
+    </article>
+    <article class="district">
+      <Gap need="District screens on iPhone Fold (six)" ratio="1 / 1" />
+      <p class="note">Same District experience, explored across six screen types.</p>
+      <h3>District on iPhone&nbsp;Fold.</h3>
+      <p>An interface I love, on a screen I wanted to&nbsp;explore.</p>
+      <p class="label">UI RECREATION · DEVICE EXPLORATION</p>
+      <a class="link" href="/explorations/district"><span>View exploration</span><Arrow /><span class="sr">: District on iPhone Fold</span></a>
+    </article>
+  </div>
+</section>
+
+<style>
+  header { display: grid; grid-template-columns: 7fr 5fr; gap: 24px; align-items: last baseline; }
+  header p { max-width: 27em; }
+  .pair { display: grid; grid-template-columns: 7fr 1fr 4fr; margin-top: 88px; }
+  .district { grid-column: 3; margin-top: 148px; }
+  h3 { margin-top: 28px; font-size: clamp(27px, 2.5vw, 34px); line-height: 1.12; letter-spacing: -.02em; }
+  h3 + p { margin-top: 10px; }
+  .label { margin-top: 16px; }
+  .link { margin-top: 6px; }
+  .note { margin: 14px 0 0 24px; max-width: 8.6em; font: 400 34px/1.02 var(--hand); rotate: -3deg; text-wrap: balance; }
+  @media (max-width: 767px) {
+    header, .pair { grid-template-columns: 1fr; }
+    .pair { margin-top: 56px; gap: 72px; }
+    .district { grid-column: 1; margin: 0 0 0 12%; }
+  }
+</style>

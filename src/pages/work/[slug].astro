@@ -1,0 +1,100 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import Shot from '../../components/Shot.astro';
+import Arrow from '../../components/Arrow.astro';
+export async function getStaticPaths() {
+  return (await getCollection('work')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { name, title, subtitle, description, next } = entry.data;
+const { Content, headings } = await render(entry);
+const sections = headings.filter((h) => h.depth === 2).map((h) => ({ ...h, short: h.text.split(':')[0] }));
+---
+<Base title={`${name} case study | Shree Chaurasia`} description={description} social={entry.id}>
+  <Nav />
+  <main id="main">
+    <article>
+      <header class="wrap">
+        <h1>{title}</h1>
+        <p>{subtitle}</p>
+        <div class="cover" style={`view-transition-name: ${entry.id}-cover`}><Shot file={`${entry.id}/dashboard`} alt={`${name}: the main dashboard.`} need="cover, the main dashboard" cover /></div>
+      </header>
+      <div class="wrap columns">
+        <nav class="index" aria-label="Sections">
+          <ol>{sections.map((s) => <li><a href={`#${s.slug}`}>{s.short}</a></li>)}</ol>
+        </nav>
+        <div class="story"><Content /></div>
+      </div>
+    </article>
+    <aside class="wrap next" aria-label="Next project">
+      <p class="label">NEXT PROJECT</p>
+      <a href={next.href}><span class="name">{next.name}<Arrow /></span><span class="line">{next.line}</span></a>
+    </aside>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  header { padding-top: clamp(132px, 15vw, 208px); }
+  h1 { max-width: 15.5em; font-size: clamp(38px, 5.4vw, 76px); font-weight: 600; letter-spacing: -.03em; line-height: 1.03; margin-left: -.03em; }
+  header p { max-width: 30em; margin-top: 24px; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.5; color: var(--secondary); }
+  .cover { margin-top: 64px; }
+  .columns { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; }
+  .index { grid-column: 1 / 4; margin-top: 128px; }
+  .index ol { position: sticky; top: 92px; margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 20px; }
+  .index a { display: flex; align-items: center; min-height: 44px; padding: 2px 0; color: var(--secondary); text-decoration: none; transition: color 180ms var(--ease-ui), transform 180ms var(--ease-ui); }
+  .index a[aria-current] { color: var(--ink); font-weight: 600; transform: translateX(6px); }
+  @media (hover: hover) and (pointer: fine) { .index a:hover { color: var(--ink); } }
+
+  .story { grid-column: 4 / 13; }
+  .story > :global(*) { max-width: 36.5em; }
+  .story > :global(.shot) { max-width: none; margin-top: 40px; margin-bottom: 40px; }
+  .story :global(h2) { font-size: clamp(30px, 3.2vw, 44px); line-height: 1.1; margin-top: 128px; scroll-margin-top: 104px; max-width: 17em; }
+  .story :global(h3) { font-size: clamp(23px, 2vw, 28px); line-height: 1.2; letter-spacing: -.015em; margin-top: 88px; }
+  .story :global(p), .story :global(ul), .story :global(ol) { margin-top: 22px; margin-bottom: 0; }
+  .story :global(.lead) { font-size: clamp(21px, 1.8vw, 25px); line-height: 1.42; font-weight: 500; color: var(--ink); max-width: 27em; }
+  .story :global(ul), .story :global(ol) { padding: 0; list-style: none; display: grid; gap: 16px; }
+  .story :global(ul li) { padding-left: 22px; position: relative; }
+  .story :global(ul li)::before { content: ''; position: absolute; left: 0; top: .78em; width: 9px; height: 1.5px; background: var(--ink); }
+  .story :global(ol) { counter-reset: n; gap: 0; }
+  .story :global(ol li) { counter-increment: n; display: flex; gap: 20px; padding: 13px 0; border-bottom: 1px solid var(--hairline); font-variant-numeric: tabular-nums; }
+  .story :global(ol li)::before { content: counter(n); color: var(--secondary); min-width: 1ch; }
+  .story :global(.facts) { margin: 48px 0 0; border-top: 1px solid var(--hairline); }
+  .story :global(.facts div) { display: grid; grid-template-columns: 8.5em 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--hairline); font-size: 17px; line-height: 27px; }
+  .story :global(.facts dt) { color: var(--secondary); } .story :global(.facts dd) { margin: 0; }
+  .story :global(.question) { max-width: 42em; margin-top: 56px; padding-left: 28px; border-left: 4px solid var(--buttercup); }
+  .story :global(.question p) { margin: 0; }
+  .story :global(.question p + p) { margin-top: 10px; font-size: clamp(22px, 2.1vw, 29px); line-height: 1.36; font-weight: 500; letter-spacing: -.01em; text-wrap: balance; }
+  .story :global(.impact) { max-width: 20em; gap: 28px; margin-top: 36px; font-size: clamp(24px, 2.7vw, 36px); line-height: 1.22; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; }
+  .story :global(.impact li) { padding: 0; } .story :global(.impact li)::before { display: none; }
+
+  .next { margin-top: 160px; padding-top: 40px; border-top: 1px solid var(--hairline); }
+  .next a { display: grid; grid-template-columns: 7fr 5fr; align-items: last baseline; gap: 12px 24px; margin-top: 12px; text-decoration: none; }
+  .next .name { font-size: clamp(52px, 7.4vw, 104px); line-height: 1; font-weight: 600; letter-spacing: -.03em; }
+  .next .name :global(svg) { width: .42em; height: .42em; margin-left: .18em; stroke-width: 1.4; transition: transform 180ms var(--ease-ui); }
+  @media (hover: hover) and (pointer: fine) { .next a:hover :global(svg) { transform: translate(2px, -2px); } }
+
+  @media (max-width: 1023px) { .index { display: none; } .story { grid-column: 1 / -1; } }
+  @media (max-width: 767px) {
+    .cover { margin-top: 40px; }
+    .story :global(h2) { margin-top: 88px; } .story :global(h3) { margin-top: 64px; }
+    .story :global(.facts div) { grid-template-columns: 6em 1fr; }
+    .next { margin-top: 96px; } .next a { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.index a')];
+  const heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))!);
+  let queued = false;
+  const mark = () => {
+    queued = false;
+    const at = heads.findLastIndex((h) => h.getBoundingClientRect().top < innerHeight * 0.35);
+    links.forEach((a, i) => (i === at ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+  mark();
+</script>

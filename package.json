@@ -1,23 +1,30 @@
 {
-  "name": "portfolio",
+  "name": "uiuxwithshree",
+  "type": "module",
   "version": "0.1.0",
   "private": true,
+  "engines": { "node": "24.x" },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node --test tests/*.test.ts",
+    "review": "npm run build:review && node scripts/serve.mjs dist-review 4322",
+    "build:review": "node -e \"process.env.PUBLIC_REVIEW='1';require('child_process').execSync('npx astro build --outDir dist-review',{stdio:'inherit'})\""
   },
   "dependencies": {
-    "next": "15.5.22",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/hanken-grotesk": "^6.0.0",
+    "@fontsource/jomhuria": "^6.0.0",
+    "@fontsource/just-another-hand": "^6.0.0",
+    "astro": "^7.5.3"
   },
   "devDependencies": {
-    "typescript": "^5.7.3",
-    "@types/node": "^20.17.16",
-    "@types/react": "^19.0.8",
-    "@types/react-dom": "^19.0.3",
-    "tailwindcss": "^4.0.0",
-    "@tailwindcss/postcss": "^4.0.0"
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.12",
+    "playwright-core": "^1.66.1",
+    "typescript": "^6.0.3"
   }
 }

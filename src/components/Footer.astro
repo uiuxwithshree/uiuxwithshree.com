@@ -1,0 +1,90 @@
+---
+import Arrow from './Arrow.astro';
+import Contact from './Contact.astro';
+import { contact, review } from '../site.ts';
+const elsewhere = [['Email', contact.email && `mailto:${contact.email}`], ['LinkedIn', contact.linkedin], ['Behance', contact.behance]].filter(([, href]) => href || review);
+---
+<footer data-footer>
+  <div class="scene" id="say-hello">
+    <img class="meadow" src="/hero/still-afternoon.webp" width="1600" height="1080" loading="lazy" decoding="async" alt="" />
+    <div class="words">
+      <h2>Made it all the way down&nbsp;here?</h2>
+      <p class="second">Well, since you’re here, we might as well say&nbsp;hello.</p>
+      <p>Have a project in mind, want to talk design, or just fancy a conversation? My inbox is&nbsp;open.</p>
+    </div>
+    <Contact>
+      <span class="butterfly" data-butterfly aria-hidden="true"><i class="far"></i><i class="near"></i>
+        <svg width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="#2B2412" stroke-linecap="round"><path d="M4 16.5 15 11" stroke-width="2.6" /><path d="M15.500 10.800c2.500-1.200 5-4 7-7.300M16 11c3-.5 5.500-1.800 8-4.500" stroke-width=".8" /></svg>
+      </span>
+    </Contact>
+  </div>
+  <div class="wrap close">
+    <p>Shree Chaurasia, Product Designer</p>
+    <ul>
+      {elsewhere.map(([label, href]) => <li>{href ? <a class="link" href={href}><span>{label}</span><Arrow /></a> : <span class="missing" title="Still needed: the address">{label} (address needed)</span>}</li>)}
+      <li><a class="link" href="#top"><span>Back to top</span><Arrow to="up" /></a></li>
+    </ul>
+    <p class="made">© 2026 Shree Chaurasia. Made with&nbsp;love</p>
+  </div>
+</footer>
+
+<style>
+  .scene { position: relative; padding: clamp(230px, 21vw, 330px) 24px clamp(250px, 23vw, 380px); margin-top: 60px; color: var(--foot-ink, var(--ink)); overflow: clip; scroll-margin-top: 0; }
+  .meadow { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; -webkit-mask-image: linear-gradient(transparent, rgb(0 0 0 / .1) 40px, rgb(0 0 0 / .5) 115px, rgb(0 0 0 / .9) 190px, #000 245px); mask-image: linear-gradient(transparent, rgb(0 0 0 / .1) 40px, rgb(0 0 0 / .5) 115px, rgb(0 0 0 / .9) 190px, #000 245px); }
+  .words { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  h2 { font: 400 clamp(62px, 8.6vw, 132px)/.66 var(--display); letter-spacing: 0; margin: 0; }
+  .second { margin-top: 22px; font-size: clamp(22px, 2vw, 28px); line-height: 1.3; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
+  .second + p { margin-top: 14px; max-width: 31em; font-weight: 480; text-wrap: balance; }
+  .close { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 32px; padding: 8px 0 40px; font-size: 16px; line-height: 24px; }
+  .close ul { display: flex; flex-wrap: wrap; gap: 0 28px; margin: 0 0 0 auto; padding: 0; list-style: none; }
+  .close > p:first-child { font-weight: 600; }
+  .made { width: 100%; color: var(--secondary); }
+  .missing { display: inline-flex; align-items: center; min-height: 44px; color: var(--secondary); }
+
+  /* Side view of a perched butterfly. Both wings hinge at its feet. */
+  .butterfly { filter: var(--foot-grade, none); position: absolute; right: 44px; top: -43px; width: 52px; height: 50px; pointer-events: none; }
+  .butterfly i { position: absolute; inset: 0; background: url(/hero/wing.webp) 0 0 / 100% 100%; transform-origin: 34% 96%; }
+  .butterfly .far { transform: rotate(9deg) scaleX(.8);  animation: rest 3.6s -.18s ease-in-out infinite alternate; --o: 9deg; }
+  .butterfly .near { transform: rotate(-4deg); animation: rest 3.6s ease-in-out infinite alternate; --o: -4deg; }
+  .butterfly svg { position: absolute; left: 13px; bottom: -6px; }
+  .butterfly[data-flying] i { animation: flap 105ms ease-in-out infinite alternate; }
+  .butterfly[data-flying] .far { animation-delay: -30ms; }
+  @keyframes rest { from { transform: rotate(var(--o)) scaleX(1); } to { transform: rotate(var(--o)) scaleX(.42); } }
+  @keyframes flap { from { transform: rotate(var(--o)) scaleX(1) scaleY(1); } to { transform: rotate(var(--o)) scaleX(.5) scaleY(-.25); } }
+
+  @media (max-width: 767px) {
+    .scene { padding: 250px 20px 240px; margin-top: 32px; }
+    .close { flex-direction: column; align-items: flex-start; }
+    .close ul { margin: 0; gap: 0 24px; }
+  }
+</style>
+
+<script>
+  import { sunAt } from '../hero/sun.ts';
+  import { sceneDate } from '../hero/light.ts';
+  import { stillFor } from '../hero/stills.ts';
+  const footer = document.querySelector<HTMLElement>('[data-footer]')!;
+  const { altitude, hourAngle } = sunAt(sceneDate(location.search));
+  const still = stillFor(altitude, hourAngle);
+  footer.querySelector<HTMLImageElement>('.meadow')!.src = still.src;
+  if (still.lightText) footer.style.setProperty('--foot-ink', '#FFF9EC');
+  if (still.grade) footer.style.setProperty('--foot-grade', still.grade);
+
+  const butterfly = footer.querySelector<HTMLElement>('[data-butterfly]');
+  if (butterfly && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    butterfly.style.opacity = '0';
+    new IntersectionObserver(([e], watch) => {
+      if (!e.isIntersecting) return;
+      watch.disconnect();
+      butterfly.style.opacity = ''; butterfly.dataset.flying = '';
+      // A wandering approach from the upper right: drifts, bobs against each beat, slows, drops onto the card.
+      const far = Math.min(420, innerWidth * .42), from = [far, -230], frames = [], seed = Math.random() * 6;
+      for (let i = 0; i <= 60; i++) {
+        const t = i / 60, left = (1 - t) ** 1.7;
+        const x = from[0] * left + Math.sin(t * 7 + seed) * 46 * left, y = from[1] * left + Math.sin(t * 11 + seed) * 26 * left - Math.sin(t * Math.PI) * 24 + Math.sin(t * 70) * 3 * (1 - t);
+        frames.push({ transform: `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(Math.cos(t * 7 + seed) * 16 * left).toFixed(1)}deg)`, opacity: Math.min(1, t * 9) });
+      }
+      butterfly.animate(frames, { duration: 2900, easing: 'linear' }).onfinish = () => delete butterfly.dataset.flying;
+    }, { rootMargin: '0px 0px -25% 0px' }).observe(butterfly.parentElement!);
+  }
+</script>
