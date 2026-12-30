@@ -33,7 +33,7 @@ await card.getByRole('button', { name: 'Send another message' }).click(); assert
 await card.getByRole('button', { name: 'Copy email' }).click(); await card.getByText('Copied').waitFor();
 assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'uiuxwithshree@gmail.com');
 const [file] = await Promise.all([page.waitForEvent('download'), card.getByRole('link', { name: /Download résumé/ }).click()]);
-assert.equal(file.suggestedFilename(), 'Shree_Chaurasia_Product_Designer_Resume.pdf');
+assert.equal(file.suggestedFilename().toLowerCase(), 'shree_chaurasia_product_designer_resume.pdf');   // Vercel names it after the file itself
 const stage = page.locator('.ember .stage'); await stage.scrollIntoViewIfNeeded(); await stage.hover(); await page.waitForTimeout(400);
 assert.equal(await stage.locator('.sheet').evaluate((e) => getComputedStyle(e).transform), 'none', 'Ember stays still on hover');
 console.log('contact form, email copy, résumé and still mockups: all good');
